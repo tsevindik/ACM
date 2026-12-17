@@ -1,0 +1,5 @@
+pandas==2.2.3
+Matplotlib==3.10.8
+NumPy==2.3.5
+SciPy==1.17.0
+jsonschema==4.26.0

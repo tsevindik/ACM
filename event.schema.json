@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XR decision and delivery event, version 1",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinate_frame": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assigned_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capture_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "available_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "decision_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "onset_error_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "expiry_error_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "maximum_residual_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "budget_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "onset_ms": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expiry_ms": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "response_ms": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Estimate",
+          "Select",
+          "Generate"
+        ]
+      },
+      "minItems": 1
+    },
+    "modality": {
+      "enum": [
+        "visual",
+        "audio",
+        "haptic"
+      ]
+    },
+    "eligible_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "probability": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "delivery": {
+      "enum": [
+        "delivered",
+        "canceled",
+        "missing",
+        "no_change"
+      ]
+    },
+    "veto": {
+      "type": "boolean"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "origin": {
+      "enum": [
+        "synthetic",
+        "measured"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "session_id",
+    "clock_id",
+    "trigger",
+    "policy_id",
+    "device",
+    "target_id",
+    "coordinate_frame",
+    "assigned_action",
+    "capture_ms",
+    "available_ms",
+    "decision_ms",
+    "onset_error_ms",
+    "expiry_error_ms",
+    "maximum_residual_ms",
+    "budget_ms",
+    "onset_ms",
+    "expiry_ms",
+    "response_ms",
+    "operations",
+    "modality",
+    "eligible_actions",
+    "probability",
+    "delivery",
+    "veto",
+    "reason",
+    "origin"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "delivery": {
+        "const": "delivered"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "onset_ms": {
+        "type": "number",
+        "minimum": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "onset_ms": {
+        "type": "null"
+      }
+    }
+  }
+}
